@@ -21,8 +21,10 @@ All coordinates use a scaled coordinate space that maps to the actual screen res
 - System packages:
 
   ```bash
-  sudo apt install xdotool scrot imagemagick xdpyinfo
+  sudo apt install xdotool scrot imagemagick x11-utils
   ```
+
+  > **Note:** `xdpyinfo` is part of the `x11-utils` package on Debian/Ubuntu — there is no standalone `xdpyinfo` package.
 
 ## Installation
 
@@ -36,14 +38,22 @@ pip install -e .
 
 ## Claude Code Configuration
 
-Add the MCP server to your global Claude Code config (`~/.claude.json`) under `mcpServers`:
+The easiest way is to use the Claude Code CLI:
+
+```bash
+claude mcp add computer-use --scope user -- /path/to/claude_code_computer_use_mcp/.venv/bin/python -m computer_use_mcp.server
+```
+
+Replace `/path/to/` with your actual clone path. Then restart Claude Code — the `computer_*` tools will be available automatically.
+
+Alternatively, add the server manually to `~/.claude.json` under `mcpServers`:
 
 ```json
 {
   "mcpServers": {
     "computer-use": {
       "type": "stdio",
-      "command": "/my/path/to/claude_code_computer_use_mcp/.venv/bin/python",
+      "command": "/path/to/claude_code_computer_use_mcp/.venv/bin/python",
       "args": ["-m", "computer_use_mcp.server"],
       "env": {}
     }
@@ -51,7 +61,7 @@ Add the MCP server to your global Claude Code config (`~/.claude.json`) under `m
 }
 ```
 
-Replace `/my/path/to/` with your actual path. Then restart Claude Code — the `computer_*` tools will be available automatically.
+> **Note:** The valid `--scope` values are `local`, `user`, `project`, `dynamic`, `enterprise`, `claudeai`, and `managed`. Use `user` for a personal installation available across all projects.
 
 ## Available Tools
 
