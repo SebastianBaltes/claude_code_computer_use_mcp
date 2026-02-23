@@ -27,7 +27,8 @@ All coordinates use a scaled coordinate space that maps to the actual screen res
 ## Installation
 
 ```bash
-cd ~/w/claude_code_computer_use_mcp
+git clone https://github.com/SebastianBaltes/claude_code_computer_use_mcp.git
+cd claude_code_computer_use_mcp
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -42,7 +43,7 @@ Add the MCP server to your global Claude Code config (`~/.claude.json`) under `m
   "mcpServers": {
     "computer-use": {
       "type": "stdio",
-      "command": "/home/YOUR_USER/w/claude_code_computer_use_mcp/.venv/bin/python",
+      "command": "/my/path/to/claude_code_computer_use_mcp/.venv/bin/python",
       "args": ["-m", "computer_use_mcp.server"],
       "env": {}
     }
@@ -50,7 +51,7 @@ Add the MCP server to your global Claude Code config (`~/.claude.json`) under `m
 }
 ```
 
-Replace `YOUR_USER` with your actual username. Then restart Claude Code — the `computer_*` tools will be available automatically.
+Replace `/my/path/to/` with your actual path. Then restart Claude Code — the `computer_*` tools will be available automatically.
 
 ## Available Tools
 
