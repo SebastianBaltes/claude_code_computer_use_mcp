@@ -1,0 +1,12 @@
+[project]
+name = "computer-use-mcp"
+version = "1.0.0"
+description = "MCP server providing Computer Use capabilities for Claude Code on Linux"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+computer-use-mcp = "computer_use_mcp.server:main"
